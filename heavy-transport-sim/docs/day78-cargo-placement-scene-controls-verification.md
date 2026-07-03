@@ -229,9 +229,13 @@ Infinity: `moveCargoWithinPlacementArea(draft, input, {x:Infinity, y:0, z:0})` �
 5. 中心点合法但边缘越界被阻止 ✓
 6. 边界接触策略（等于边界=允许）✓
 7. 车辆碰撞盒相交被阻止 ✓
-8. NaN/Infinity 被拒绝 ✓
-9. 重置回到初始位置 ✓
-10. 操作日志覆盖所有 action ✓
+8. 车辆碰撞盒不相交时允许移动 ✓
+9. 缺少货物数据返回 blocked ✓
+10. 缺少车板数据返回 blocked ✓
+11. 缺少允许区域（非法范围）返回 blocked ✓
+12. NaN/Infinity 被拒绝 ✓
+13. 重置回到初始位置 ✓
+14. 操作日志覆盖所有 action ✓
 
 ### 页面测试 (CargoPlacementPage.test.tsx)
 
@@ -258,7 +262,7 @@ Infinity: `moveCargoWithinPlacementArea(draft, input, {x:Infinity, y:0, z:0})` �
 | `npm ci` | 成功 |
 | `npm run format:check` | All matched files use Prettier code style! |
 | `npm run lint` | 通过（0 warnings） |
-| `npm run test:run` | 54 test files, 990 tests passed |
+| `npm run test:run` | 54 test files, 994 tests passed |
 | `npm run build` | tsc + vite build 成功 |
 | `git diff --check` | 无空白错误 |
 
