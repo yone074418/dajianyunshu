@@ -1,4 +1,4 @@
-﻿import { createBrowserRouter, Navigate } from 'react-router-dom'
+import { createBrowserRouter, Navigate } from 'react-router-dom'
 import AppLayout from '../layouts/AppLayout'
 import StudentPage from '../pages/student/StudentPage'
 import TeacherPage from '../pages/teacher/TeacherPage'
@@ -18,6 +18,7 @@ import ConfigurationRulePage from '../pages/configuration-rules/ConfigurationRul
 import ConfigurationTimelinePage from '../pages/teacher/ConfigurationTimelinePage'
 import RouteSurveyPage from '../pages/route-survey/RouteSurveyPage'
 import CargoPlacementPage from '../pages/cargo-placement/CargoPlacementPage'
+import CenterOfGravityPage from '../pages/center-of-gravity/CenterOfGravityPage'
 import AuthGuard from './AuthGuard'
 import RoleGuard from './RoleGuard'
 
@@ -128,6 +129,16 @@ export const router = createBrowserRouter([
           <AuthGuard>
             <RoleGuard>
               <CargoPlacementPage />
+            </RoleGuard>
+          </AuthGuard>
+        ),
+      },
+      {
+        path: 'student/center-of-gravity',
+        element: (
+          <AuthGuard>
+            <RoleGuard>
+              <CenterOfGravityPage />
             </RoleGuard>
           </AuthGuard>
         ),
