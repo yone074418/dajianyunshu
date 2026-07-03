@@ -1,4 +1,4 @@
-import { createBrowserRouter, Navigate } from 'react-router-dom'
+﻿import { createBrowserRouter, Navigate } from 'react-router-dom'
 import AppLayout from '../layouts/AppLayout'
 import StudentPage from '../pages/student/StudentPage'
 import TeacherPage from '../pages/teacher/TeacherPage'
@@ -17,6 +17,7 @@ import TrailerSelectionPage from '../pages/trailer-selection/TrailerSelectionPag
 import ConfigurationRulePage from '../pages/configuration-rules/ConfigurationRulePage'
 import ConfigurationTimelinePage from '../pages/teacher/ConfigurationTimelinePage'
 import RouteSurveyPage from '../pages/route-survey/RouteSurveyPage'
+import CargoPlacementPage from '../pages/cargo-placement/CargoPlacementPage'
 import AuthGuard from './AuthGuard'
 import RoleGuard from './RoleGuard'
 
@@ -117,6 +118,16 @@ export const router = createBrowserRouter([
           <AuthGuard>
             <RoleGuard>
               <ConfigurationRulePage />
+            </RoleGuard>
+          </AuthGuard>
+        ),
+      },
+      {
+        path: 'student/cargo-placement',
+        element: (
+          <AuthGuard>
+            <RoleGuard>
+              <CargoPlacementPage />
             </RoleGuard>
           </AuthGuard>
         ),
