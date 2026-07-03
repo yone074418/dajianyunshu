@@ -62,7 +62,9 @@ test.describe('Day88 Wire Rope Connection', () => {
       .getByTestId('end-endpoint-select')
       .selectOption('vehicle_front_left_anchor')
     await page.getByTestId('create-connection-button').click()
-    await expect(page.getByText(/前左绑扎点 → 车辆前左固定点/).first()).toBeVisible()
+    await expect(
+      page.getByText(/前左绑扎点 → 车辆前左固定点/).first(),
+    ).toBeVisible()
   })
 
   test('can remove connection', async ({ page }) => {
