@@ -28,6 +28,7 @@ import LashingPreparationSequencePage from '../pages/lashing-sequence/LashingPre
 import LashingPointSelectionPage from '../pages/lashing-points/LashingPointSelectionPage'
 import WireRopeConnectionPage from '../pages/wire-rope-connection/WireRopeConnectionPage'
 import LashingRuleCheckPage from '../pages/lashing-rules/LashingRuleCheckPage'
+import LashingFinishPage from '../pages/lashing-finish/LashingFinishPage'
 import AuthGuard from './AuthGuard'
 import RoleGuard from './RoleGuard'
 
@@ -238,6 +239,16 @@ export const router = createBrowserRouter([
           <AuthGuard>
             <RoleGuard>
               <LashingRuleCheckPage />
+            </RoleGuard>
+          </AuthGuard>
+        ),
+      },
+      {
+        path: 'student/lashing-finish',
+        element: (
+          <AuthGuard>
+            <RoleGuard>
+              <LashingFinishPage />
             </RoleGuard>
           </AuthGuard>
         ),
