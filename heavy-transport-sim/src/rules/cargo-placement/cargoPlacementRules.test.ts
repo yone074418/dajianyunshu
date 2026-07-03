@@ -1,4 +1,4 @@
-﻿import { describe, expect, it } from 'vitest'
+import { describe, expect, it } from 'vitest'
 import {
   calculateCargoFootprint,
   createCargoPlacementDraft,
@@ -94,6 +94,70 @@ describe('cargo placement rules', () => {
     expect(result.draft.position).toEqual(draft.position)
     expect(result.draft.status).toBe('collision_blocked')
     expect(result.draft.lastError?.code).toBe('collision_with_vehicle')
+  })
+
+  it('allows movement when cargo does not collide with any vehicle box', () => {
+    const noCollisionPosition = { x: 0, y: 0, z: 1 }
+    const draft = createCargoPlacementDraft(defaultCargoPlacementInput)
+    const result = moveCargoWithinPlacementArea(
+      draft,
+      defaultCargoPlacementInput,
+      noCollisionPosition,
+    )
+
+    expect(
+      detectCargoVehicleCollision(
+        defaultCargoPlacementInput,
+        noCollisionPosition,
+      ).collides,
+    ).toBe(false)
+    expect(result.accepted).toBe(true)
+  })
+
+  it('blocks movement and returns blocked status when cargo data is missing', () => {
+    const draft = createCargoPlacementDraft(defaultCargoPlacementInput)
+    const invalidInput = { ...defaultCargoPlacementInput, cargoId: '' }
+    const result = moveCargoWithinPlacementArea(draft, invalidInput, {
+      x: 1,
+      y: 0,
+      z: 0,
+    })
+
+    expect(result.accepted).toBe(false)
+    expect(result.draft.status).toBe('blocked')
+    expect(result.draft.lastError?.code).toBe('movement_not_allowed')
+  })
+
+  it('blocks movement and returns blocked status when vehicle deck data is missing', () => {
+    const draft = createCargoPlacementDraft(defaultCargoPlacementInput)
+    const invalidInput = {
+      ...defaultCargoPlacementInput,
+      vehicleDeck: { deckLengthM: -1, deckWidthM: 5.2 },
+    }
+    const result = moveCargoWithinPlacementArea(draft, invalidInput, {
+      x: 1,
+      y: 0,
+      z: 0,
+    })
+
+    expect(result.accepted).toBe(false)
+    expect(result.draft.status).toBe('blocked')
+  })
+
+  it('blocks movement and returns blocked status when allowed area is missing', () => {
+    const draft = createCargoPlacementDraft(defaultCargoPlacementInput)
+    const invalidInput = {
+      ...defaultCargoPlacementInput,
+      allowedArea: { minX: 5, maxX: 3, minZ: -4, maxZ: 4 },
+    }
+    const result = moveCargoWithinPlacementArea(draft, invalidInput, {
+      x: 1,
+      y: 0,
+      z: 0,
+    })
+
+    expect(result.accepted).toBe(false)
+    expect(result.draft.status).toBe('blocked')
   })
 
   it('rejects NaN and Infinity positions', () => {
