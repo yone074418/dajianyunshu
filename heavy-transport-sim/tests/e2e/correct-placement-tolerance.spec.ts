@@ -9,22 +9,14 @@ async function loginStudent(page: import('@playwright/test').Page) {
 }
 
 test.describe('Correct Placement Tolerance', () => {
-  test('page loads and displays tolerance configuration', async ({
-    page,
-  }) => {
+  test('page loads and displays tolerance configuration', async ({ page }) => {
     await loginStudent(page)
-    await expect(
-      page.getByTestId('placement-tolerance-page'),
-    ).toBeVisible()
-    await expect(
-      page.getByText('Correct Placement Tolerance'),
-    ).toBeVisible()
+    await expect(page.getByTestId('placement-tolerance-page')).toBeVisible()
+    await expect(page.getByText('Correct Placement Tolerance')).toBeVisible()
     await expect(page.getByTestId('tolerance-config')).toBeVisible()
   })
 
-  test('default state shows pass and continue is enabled', async ({
-    page,
-  }) => {
+  test('default state shows pass and continue is enabled', async ({ page }) => {
     await loginStudent(page)
     const overall = page.getByTestId('overall-result')
     await expect(overall).toContainText('PASS')
