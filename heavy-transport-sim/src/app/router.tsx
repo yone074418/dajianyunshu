@@ -23,6 +23,7 @@ import LoadFeedbackPage from '../pages/load-feedback/LoadFeedbackPage'
 import PlacementTolerancePage from '../pages/placement-tolerance/PlacementTolerancePage'
 import LoadingRecoveryPage from '../pages/loading-recovery/LoadingRecoveryPage'
 import LoadingScorePage from '../pages/loading-score/LoadingScorePage'
+import LashingToolPage from '../pages/lashing-tools/LashingToolPage'
 import AuthGuard from './AuthGuard'
 import RoleGuard from './RoleGuard'
 
@@ -183,6 +184,16 @@ export const router = createBrowserRouter([
           <AuthGuard>
             <RoleGuard>
               <LoadingScorePage />
+            </RoleGuard>
+          </AuthGuard>
+        ),
+      },
+      {
+        path: 'student/lashing-tools',
+        element: (
+          <AuthGuard>
+            <RoleGuard>
+              <LashingToolPage />
             </RoleGuard>
           </AuthGuard>
         ),
