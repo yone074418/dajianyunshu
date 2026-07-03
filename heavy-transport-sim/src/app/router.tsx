@@ -22,6 +22,7 @@ import CenterOfGravityPage from '../pages/center-of-gravity/CenterOfGravityPage'
 import LoadFeedbackPage from '../pages/load-feedback/LoadFeedbackPage'
 import PlacementTolerancePage from '../pages/placement-tolerance/PlacementTolerancePage'
 import LoadingRecoveryPage from '../pages/loading-recovery/LoadingRecoveryPage'
+import LoadingScorePage from '../pages/loading-score/LoadingScorePage'
 import AuthGuard from './AuthGuard'
 import RoleGuard from './RoleGuard'
 
@@ -172,6 +173,16 @@ export const router = createBrowserRouter([
           <AuthGuard>
             <RoleGuard>
               <LoadingRecoveryPage />
+            </RoleGuard>
+          </AuthGuard>
+        ),
+      },
+      {
+        path: 'student/loading-score',
+        element: (
+          <AuthGuard>
+            <RoleGuard>
+              <LoadingScorePage />
             </RoleGuard>
           </AuthGuard>
         ),
