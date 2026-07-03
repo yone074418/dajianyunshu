@@ -20,6 +20,7 @@ import RouteSurveyPage from '../pages/route-survey/RouteSurveyPage'
 import CargoPlacementPage from '../pages/cargo-placement/CargoPlacementPage'
 import CenterOfGravityPage from '../pages/center-of-gravity/CenterOfGravityPage'
 import LoadFeedbackPage from '../pages/load-feedback/LoadFeedbackPage'
+import PlacementTolerancePage from '../pages/placement-tolerance/PlacementTolerancePage'
 import AuthGuard from './AuthGuard'
 import RoleGuard from './RoleGuard'
 
@@ -150,6 +151,16 @@ export const router = createBrowserRouter([
           <AuthGuard>
             <RoleGuard>
               <LoadFeedbackPage />
+            </RoleGuard>
+          </AuthGuard>
+        ),
+      },
+      {
+        path: 'student/placement-tolerance',
+        element: (
+          <AuthGuard>
+            <RoleGuard>
+              <PlacementTolerancePage />
             </RoleGuard>
           </AuthGuard>
         ),
