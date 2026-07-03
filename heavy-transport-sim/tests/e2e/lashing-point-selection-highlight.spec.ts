@@ -109,9 +109,9 @@ test.describe('Day87 Lashing Point Selection', () => {
   }) => {
     await page.getByTestId('toggle-point-front_left').click()
     await expect(page.getByTestId('continue-button')).toBeDisabled()
-    await expect(
-      page.getByTestId('continue-disabled-reason'),
-    ).toContainText('3')
+    await expect(page.getByTestId('continue-disabled-reason')).toContainText(
+      '3',
+    )
   })
 
   test('allows continue with 4 unique points', async ({ page }) => {
@@ -148,9 +148,7 @@ test.describe('Day87 Lashing Point Selection', () => {
     await page.getByTestId('toggle-point-front_left').click()
     await page.getByTestId('toggle-point-front_left').click()
     const log = page.getByTestId('lashing-point-operation-log')
-    await expect(
-      log.getByText(/unselect_lashing_point/).first(),
-    ).toBeVisible()
+    await expect(log.getByText(/unselect_lashing_point/).first()).toBeVisible()
   })
 
   test('displays teaching scope statements', async ({ page }) => {
