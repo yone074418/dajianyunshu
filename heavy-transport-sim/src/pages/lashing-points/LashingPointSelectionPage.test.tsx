@@ -130,9 +130,7 @@ describe('LashingPointSelectionPage', () => {
 
   it('continue button disabled initially', () => {
     render(<LashingPointSelectionPage />)
-    const button = screen.getByTestId(
-      'continue-button',
-    ) as HTMLButtonElement
+    const button = screen.getByTestId('continue-button') as HTMLButtonElement
     expect(button.disabled).toBe(true)
   })
 
@@ -141,9 +139,7 @@ describe('LashingPointSelectionPage', () => {
     render(<LashingPointSelectionPage />)
     await user.click(screen.getByTestId('toggle-point-front_left'))
     await user.click(screen.getByTestId('toggle-point-front_right'))
-    const button = screen.getByTestId(
-      'continue-button',
-    ) as HTMLButtonElement
+    const button = screen.getByTestId('continue-button') as HTMLButtonElement
     expect(button.disabled).toBe(true)
   })
 
@@ -161,9 +157,7 @@ describe('LashingPointSelectionPage', () => {
     for (const pointId of pointIds) {
       await user.click(screen.getByTestId(`toggle-point-${pointId}`))
     }
-    const button = screen.getByTestId(
-      'continue-button',
-    ) as HTMLButtonElement
+    const button = screen.getByTestId('continue-button') as HTMLButtonElement
     expect(button.disabled).toBe(false)
   })
 
