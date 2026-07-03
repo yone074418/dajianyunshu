@@ -144,15 +144,11 @@ test.describe('Day86 Lashing Preparation Sequence', () => {
   })
 
   test('displays teaching scope statements', async ({ page }) => {
-    await expect(
-      page.getByText(/Day86 只做准备工具顺序/).first(),
-    ).toBeVisible()
+    await expect(page.getByText(/Day86 只做准备工具顺序/).first()).toBeVisible()
     await expect(
       page.getByText(/Day87 才做四个绑扎点选择/).first(),
     ).toBeVisible()
-    await expect(
-      page.getByText(/Day88 才做钢丝绳连接/).first(),
-    ).toBeVisible()
+    await expect(page.getByText(/Day88 才做钢丝绳连接/).first()).toBeVisible()
   })
 
   test('displays teaching disclaimer', async ({ page }) => {
