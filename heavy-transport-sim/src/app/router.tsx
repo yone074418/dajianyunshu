@@ -25,6 +25,7 @@ import LoadingRecoveryPage from '../pages/loading-recovery/LoadingRecoveryPage'
 import LoadingScorePage from '../pages/loading-score/LoadingScorePage'
 import LashingToolPage from '../pages/lashing-tools/LashingToolPage'
 import LashingPreparationSequencePage from '../pages/lashing-sequence/LashingPreparationSequencePage'
+import LashingPointSelectionPage from '../pages/lashing-points/LashingPointSelectionPage'
 import AuthGuard from './AuthGuard'
 import RoleGuard from './RoleGuard'
 
@@ -205,6 +206,16 @@ export const router = createBrowserRouter([
           <AuthGuard>
             <RoleGuard>
               <LashingPreparationSequencePage />
+            </RoleGuard>
+          </AuthGuard>
+        ),
+      },
+      {
+        path: 'student/lashing-points',
+        element: (
+          <AuthGuard>
+            <RoleGuard>
+              <LashingPointSelectionPage />
             </RoleGuard>
           </AuthGuard>
         ),
