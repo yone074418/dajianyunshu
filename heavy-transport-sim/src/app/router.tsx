@@ -21,6 +21,8 @@ import TransportPrecheckPage from '../pages/transport-precheck/TransportPrecheck
 import TransportSummaryPage from '../pages/transport-summary/TransportSummaryPage'
 import TransportAnimationPage from '../pages/transport-animation/TransportAnimationPage'
 import TransportResultPage from '../pages/transport-result/TransportResultPage'
+import WrongRouteFailureAnimationPage from '../pages/transport-failure-animation/WrongRouteFailureAnimationPage'
+import TransportFailureResultPage from '../pages/transport-failure-result/TransportFailureResultPage'
 import AuthGuard from './AuthGuard'
 import RoleGuard from './RoleGuard'
 
@@ -191,6 +193,26 @@ export const router = createBrowserRouter([
           <AuthGuard>
             <RoleGuard>
               <TransportResultPage />
+            </RoleGuard>
+          </AuthGuard>
+        ),
+      },
+      {
+        path: 'student/transport-failure-animation',
+        element: (
+          <AuthGuard>
+            <RoleGuard>
+              <WrongRouteFailureAnimationPage />
+            </RoleGuard>
+          </AuthGuard>
+        ),
+      },
+      {
+        path: 'student/transport-failure-result',
+        element: (
+          <AuthGuard>
+            <RoleGuard>
+              <TransportFailureResultPage />
             </RoleGuard>
           </AuthGuard>
         ),
