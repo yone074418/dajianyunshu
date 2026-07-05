@@ -17,6 +17,8 @@ import TrailerSelectionPage from '../pages/trailer-selection/TrailerSelectionPag
 import ConfigurationRulePage from '../pages/configuration-rules/ConfigurationRulePage'
 import ConfigurationTimelinePage from '../pages/teacher/ConfigurationTimelinePage'
 import RouteSurveyPage from '../pages/route-survey/RouteSurveyPage'
+import TransportPrecheckPage from '../pages/transport-precheck/TransportPrecheckPage'
+import TransportSummaryPage from '../pages/transport-summary/TransportSummaryPage'
 import AuthGuard from './AuthGuard'
 import RoleGuard from './RoleGuard'
 
@@ -147,6 +149,26 @@ export const router = createBrowserRouter([
           <AuthGuard>
             <RoleGuard>
               <ExperimentPage />
+            </RoleGuard>
+          </AuthGuard>
+        ),
+      },
+      {
+        path: 'student/transport-summary',
+        element: (
+          <AuthGuard>
+            <RoleGuard>
+              <TransportSummaryPage />
+            </RoleGuard>
+          </AuthGuard>
+        ),
+      },
+      {
+        path: 'student/transport-precheck',
+        element: (
+          <AuthGuard>
+            <RoleGuard>
+              <TransportPrecheckPage />
             </RoleGuard>
           </AuthGuard>
         ),
