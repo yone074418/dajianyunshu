@@ -253,7 +253,7 @@ export default function TransportSummaryPage() {
             <ul style={scopeListStyle}>
               <li>Day92 汇总配车、路线、车组、装车和绑扎五类关键结果。</li>
               <li>缺少、失败或不可追溯的关键结果会阻止进入运输。</li>
-              <li>Day93 运输前复验页面不在本页范围内。</li>
+              <li>Day93 运输前复验页面已由 /student/transport-precheck 承接。</li>
               <li>Day94 才做正确路线运输动画。</li>
               <li>Day95 才做错误路线障碍失败动画。</li>
             </ul>

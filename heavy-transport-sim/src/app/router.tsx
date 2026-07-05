@@ -33,7 +33,12 @@ import LashingPointSelectionPage from '../pages/lashing-points/LashingPointSelec
 import WireRopeConnectionPage from '../pages/wire-rope-connection/WireRopeConnectionPage'
 import LashingRuleCheckPage from '../pages/lashing-rules/LashingRuleCheckPage'
 import LashingFinishPage from '../pages/lashing-finish/LashingFinishPage'
+import TransportPrecheckPage from '../pages/transport-precheck/TransportPrecheckPage'
 import TransportSummaryPage from '../pages/transport-summary/TransportSummaryPage'
+import TransportAnimationPage from '../pages/transport-animation/TransportAnimationPage'
+import TransportResultPage from '../pages/transport-result/TransportResultPage'
+import WrongRouteFailureAnimationPage from '../pages/transport-failure-animation/WrongRouteFailureAnimationPage'
+import TransportFailureResultPage from '../pages/transport-failure-result/TransportFailureResultPage'
 import AuthGuard from './AuthGuard'
 import RoleGuard from './RoleGuard'
 
@@ -334,6 +339,56 @@ export const router = createBrowserRouter([
           <AuthGuard>
             <RoleGuard>
               <ExperimentPage />
+            </RoleGuard>
+          </AuthGuard>
+        ),
+      },
+      {
+        path: 'student/transport-precheck',
+        element: (
+          <AuthGuard>
+            <RoleGuard>
+              <TransportPrecheckPage />
+            </RoleGuard>
+          </AuthGuard>
+        ),
+      },
+      {
+        path: 'student/transport-animation',
+        element: (
+          <AuthGuard>
+            <RoleGuard>
+              <TransportAnimationPage />
+            </RoleGuard>
+          </AuthGuard>
+        ),
+      },
+      {
+        path: 'student/transport-result',
+        element: (
+          <AuthGuard>
+            <RoleGuard>
+              <TransportResultPage />
+            </RoleGuard>
+          </AuthGuard>
+        ),
+      },
+      {
+        path: 'student/transport-failure-animation',
+        element: (
+          <AuthGuard>
+            <RoleGuard>
+              <WrongRouteFailureAnimationPage />
+            </RoleGuard>
+          </AuthGuard>
+        ),
+      },
+      {
+        path: 'student/transport-failure-result',
+        element: (
+          <AuthGuard>
+            <RoleGuard>
+              <TransportFailureResultPage />
             </RoleGuard>
           </AuthGuard>
         ),
