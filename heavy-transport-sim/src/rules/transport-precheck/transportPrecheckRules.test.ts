@@ -12,7 +12,10 @@ import {
   defaultPrecheckItemDefinitions,
 } from './transportPrecheckRules'
 import type { TransportKeyResult } from '../../types/transport-summary'
-import type { TransportPrecheckItem, TransportPrecheckItemId } from '../../types/transport-precheck'
+import type {
+  TransportPrecheckItem,
+  TransportPrecheckItemId,
+} from '../../types/transport-precheck'
 
 describe('transportPrecheckRules', () => {
   describe('defaultPrecheckItemDefinitions', () => {
@@ -470,7 +473,9 @@ describe('transportPrecheckRules', () => {
     })
 
     it('returns default for unknown id', () => {
-      const link = createReturnToModifyLink('unknown' as unknown as TransportPrecheckItemId)
+      const link = createReturnToModifyLink(
+        'unknown' as unknown as TransportPrecheckItemId,
+      )
       expect(link.path).toBe('/')
       expect(link.label).toBe('返回')
     })
