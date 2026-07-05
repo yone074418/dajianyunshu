@@ -4,6 +4,7 @@ import {
   useRef,
   useCallback,
   type CSSProperties,
+  type MouseEvent,
 } from 'react'
 import {
   createTransportFailureAnimationState,
@@ -426,6 +427,15 @@ export default function WrongRouteFailureAnimationPage() {
     setSelectedReason(code)
   }
 
+  const navigateInsideApp = (
+    event: MouseEvent<HTMLAnchorElement>,
+    path: string,
+  ) => {
+    event.preventDefault()
+    window.history.pushState({}, '', path)
+    window.dispatchEvent(new PopStateEvent('popstate'))
+  }
+
   const progressPercent = Math.round(animState.progress * 100)
   const isReady = animState.status === 'ready'
   const isPlaying = animState.status === 'playing'
@@ -598,7 +608,8 @@ export default function WrongRouteFailureAnimationPage() {
                   <a
                     data-testid="return-modify-link"
                     href={scenario.returnPath}
-                    onClick={() => {
+                    onClick={(event) => {
+                      navigateInsideApp(event, scenario.returnPath)
                       appendLog(
                         createTransportFailureOperationLog(
                           'return_to_modify_route',
@@ -684,7 +695,8 @@ export default function WrongRouteFailureAnimationPage() {
               <a
                 data-testid="failure-result-link"
                 href="/student/transport-failure-result"
-                onClick={() => {
+                onClick={(event) => {
+                  navigateInsideApp(event, '/student/transport-failure-result')
                   appendLog(
                     createTransportFailureOperationLog(
                       'enter_failure_result_page',

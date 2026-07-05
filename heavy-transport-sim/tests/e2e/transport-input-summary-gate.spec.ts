@@ -93,10 +93,14 @@ test.describe('Day92 Transport Summary', () => {
 
   test('displays teaching scope statements', async ({ page }) => {
     await expect(
-      page.getByText(/Day92 只做运输前关键结果汇总/).first(),
+      page
+        .getByText(/Day92 汇总配车、路线、车组、装车和绑扎五类关键结果/)
+        .first(),
     ).toBeVisible()
     await expect(
-      page.getByText(/Day93 才做运输前复验页面/).first(),
+      page
+        .getByText(/Day93 运输前复验页面已由 \/student\/transport-precheck 承接/)
+        .first(),
     ).toBeVisible()
   })
 

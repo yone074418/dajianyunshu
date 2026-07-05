@@ -1,0 +1,62 @@
+{
+  "assetId": "AR-018",
+  "name": "transport_feedback_fail",
+  "version": "v001",
+  "assetType": "teaching-transport-feedback-animation-placeholder",
+  "copyright": "project-self-made",
+  "licenseStatus": "self-made-placeholder",
+  "routeId": "route_b_wrong",
+  "result": "failure",
+  "format": "json",
+  "durationSeconds": 10,
+  "failureScenarios": [
+    {
+      "reasonCode": "height_clearance_failed",
+      "triggerTime": 3,
+      "triggerPosition": { "x": 36, "y": 38 },
+      "cue": "show_height_collision_warning",
+      "label": "限高不足"
+    },
+    {
+      "reasonCode": "circular_curve_failed",
+      "triggerTime": 4,
+      "triggerPosition": { "x": 44, "y": 34 },
+      "cue": "show_curve_blocked_warning",
+      "label": "圆弧弯道半径不足"
+    },
+    {
+      "reasonCode": "right_angle_curve_failed",
+      "triggerTime": 5,
+      "triggerPosition": { "x": 52, "y": 30 },
+      "cue": "show_exit_width_warning",
+      "label": "直交弯道出口宽度不足"
+    },
+    {
+      "reasonCode": "slope_traction_failed",
+      "triggerTime": 6,
+      "triggerPosition": { "x": 60, "y": 28 },
+      "cue": "show_traction_loss_warning",
+      "label": "坡道牵引力不足"
+    },
+    {
+      "reasonCode": "bridge_capacity_failed",
+      "triggerTime": 7,
+      "triggerPosition": { "x": 68, "y": 26 },
+      "cue": "show_bridge_capacity_warning",
+      "label": "桥梁承载能力不足"
+    }
+  ],
+  "visualCues": [
+    {
+      "time": 0,
+      "cue": "show_wrong_route_selected",
+      "label": "错误路线已选择"
+    },
+    {
+      "time": 10,
+      "cue": "show_failure_result",
+      "label": "运输失败并返回修改"
+    }
+  ],
+  "teachingNote": "AR-018 failure placeholder for Day95 wrong-route animation. This is a self-made JSON teaching asset, not a real collision or bridge damage simulation."
+}

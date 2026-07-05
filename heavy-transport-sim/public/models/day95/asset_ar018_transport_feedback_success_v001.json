@@ -1,0 +1,37 @@
+{
+  "assetId": "AR-018",
+  "name": "transport_feedback_success",
+  "version": "v001",
+  "assetType": "teaching-transport-feedback-animation-placeholder",
+  "copyright": "project-self-made",
+  "licenseStatus": "self-made-placeholder",
+  "routeId": "route_a_correct",
+  "result": "success",
+  "format": "json",
+  "durationSeconds": 12,
+  "path": [
+    { "time": 0, "x": 6, "y": 48, "label": "运输准备" },
+    { "time": 3, "x": 28, "y": 42, "label": "驶入常规路段" },
+    { "time": 6, "x": 50, "y": 34, "label": "通过弯道和坡道" },
+    { "time": 9, "x": 72, "y": 28, "label": "通过桥梁" },
+    { "time": 12, "x": 94, "y": 22, "label": "到达目的地" }
+  ],
+  "visualCues": [
+    {
+      "time": 0,
+      "cue": "show_route_verified",
+      "label": "路线复验通过"
+    },
+    {
+      "time": 6,
+      "cue": "show_safe_passage",
+      "label": "关键障碍安全通过"
+    },
+    {
+      "time": 12,
+      "cue": "show_success_badge",
+      "label": "运输完成"
+    }
+  ],
+  "teachingNote": "AR-018 success placeholder for Day94 route animation. This is a self-made JSON teaching asset, not a real vehicle dynamics simulation."
+}
