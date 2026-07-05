@@ -19,6 +19,8 @@ import ConfigurationTimelinePage from '../pages/teacher/ConfigurationTimelinePag
 import RouteSurveyPage from '../pages/route-survey/RouteSurveyPage'
 import TransportPrecheckPage from '../pages/transport-precheck/TransportPrecheckPage'
 import TransportSummaryPage from '../pages/transport-summary/TransportSummaryPage'
+import TransportAnimationPage from '../pages/transport-animation/TransportAnimationPage'
+import TransportResultPage from '../pages/transport-result/TransportResultPage'
 import AuthGuard from './AuthGuard'
 import RoleGuard from './RoleGuard'
 
@@ -169,6 +171,26 @@ export const router = createBrowserRouter([
           <AuthGuard>
             <RoleGuard>
               <TransportPrecheckPage />
+            </RoleGuard>
+          </AuthGuard>
+        ),
+      },
+      {
+        path: 'student/transport-animation',
+        element: (
+          <AuthGuard>
+            <RoleGuard>
+              <TransportAnimationPage />
+            </RoleGuard>
+          </AuthGuard>
+        ),
+      },
+      {
+        path: 'student/transport-result',
+        element: (
+          <AuthGuard>
+            <RoleGuard>
+              <TransportResultPage />
             </RoleGuard>
           </AuthGuard>
         ),
