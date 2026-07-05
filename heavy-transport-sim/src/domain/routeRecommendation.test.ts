@@ -8,6 +8,8 @@ import {
   buildRouteRecommendation,
   rankRouteRecommendations,
   formatRouteRecommendationReason,
+  buildTeachingRouteObstacleSummaries,
+  buildTeachingRouteRecommendations,
   type ObstacleConclusionSummary,
 } from './routeRecommendation'
 import { SURVEY_ROUTES } from './surveyRouteData'
@@ -367,6 +369,50 @@ describe('Three routes recommendation', () => {
       const result = buildRouteRecommendation(route, obstacleSummaries)
       expect(result.obstacleSummaries.length).toBeGreaterThan(0)
     }
+  })
+})
+
+describe('Teaching rule based route recommendations', () => {
+  it('builds real obstacle summaries instead of leaving every obstacle not_checked', () => {
+    const summaries = SURVEY_ROUTES.flatMap((route) =>
+      buildTeachingRouteObstacleSummaries(route),
+    )
+
+    expect(summaries.length).toBe(
+      SURVEY_ROUTES.reduce((total, route) => total + route.obstacles.length, 0),
+    )
+    expect(summaries.every((summary) => summary.status === 'not_checked')).toBe(
+      false,
+    )
+    expect(summaries.some((summary) => summary.ruleId)).toBe(true)
+    expect(summaries.some((summary) => summary.status === 'fail')).toBe(true)
+    expect(
+      summaries.some(
+        (summary) =>
+          summary.obstacleType === 'slope' && summary.status === 'fail',
+      ),
+    ).toBe(true)
+  })
+
+  it('generates route recommendations from actual obstacle rule summaries', () => {
+    const recommendations = buildTeachingRouteRecommendations(SURVEY_ROUTES)
+
+    expect(recommendations).toHaveLength(SURVEY_ROUTES.length)
+    expect(
+      recommendations.every((result) => result.finalStatus === 'incomplete'),
+    ).toBe(false)
+    expect(
+      recommendations.every((result) =>
+        result.obstacleSummaries.every(
+          (summary) => summary.status === 'not_checked',
+        ),
+      ),
+    ).toBe(false)
+    expect(
+      recommendations.some((result) =>
+        result.editableItems.some((item) => item.enabledInCurrentStep),
+      ),
+    ).toBe(true)
   })
 })
 

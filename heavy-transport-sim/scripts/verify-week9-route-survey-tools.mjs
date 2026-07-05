@@ -55,7 +55,9 @@ check(
 )
 check(
   'Day58 verification record',
-  fileExists('docs/day58-route-switch-navigation-obstacle-list-verification.md'),
+  fileExists(
+    'docs/day58-route-switch-navigation-obstacle-list-verification.md',
+  ),
 )
 check(
   'Day59 verification record',
@@ -66,28 +68,60 @@ check(
   fileExists('docs/day60-slope-measurement-tool-verification.md'),
 )
 check(
+  'Day61 verification record',
+  fileExists('docs/day61-curve-measurement-interface-verification.md'),
+)
+check(
+  'Day62 verification record',
+  fileExists('docs/day62-bridge-info-load-input-verification.md'),
+)
+check(
   'Day61 curve measurement implemented',
   fileContains('src/domain/measurements.ts', 'createCurveParameterResult') &&
-    fileContains('src/pages/route-survey/RouteSurveyPage.tsx', 'curve-radius-input') &&
-    fileContains('src/pages/route-survey/RouteSurveyPage.test.tsx', 'btn-save-curve'),
+    fileContains(
+      'src/pages/route-survey/RouteSurveyPage.tsx',
+      'curve-radius-input',
+    ) &&
+    fileContains(
+      'src/pages/route-survey/RouteSurveyPage.test.tsx',
+      'btn-save-curve',
+    ),
 )
 check(
   'Day62 bridge input implemented',
-  fileContains('src/domain/measurements.ts', 'createBridgeInfoMeasurementResult') &&
-    fileContains('src/pages/route-survey/RouteSurveyPage.tsx', 'bridge-load-limit-input') &&
-    fileContains('src/pages/route-survey/RouteSurveyPage.test.tsx', 'btn-save-bridge'),
+  fileContains(
+    'src/domain/measurements.ts',
+    'createBridgeInfoMeasurementResult',
+  ) &&
+    fileContains(
+      'src/pages/route-survey/RouteSurveyPage.tsx',
+      'bridge-load-limit-input',
+    ) &&
+    fileContains(
+      'src/pages/route-survey/RouteSurveyPage.test.tsx',
+      'btn-save-bridge',
+    ),
 )
 
 console.log('\n2. Route data checks')
 const routeData = 'src/domain/surveyRouteData.ts'
 check('Route data file exists', fileExists(routeData))
-check('Route A exists', fileContains(routeData, "id: 'route_a_urban_low_bridge'"))
-check('Route B exists', fileContains(routeData, "id: 'route_b_industrial_direct'"))
+check(
+  'Route A exists',
+  fileContains(routeData, "id: 'route_a_urban_low_bridge'"),
+)
+check(
+  'Route B exists',
+  fileContains(routeData, "id: 'route_b_industrial_direct'"),
+)
 check('Route C exists', fileContains(routeData, "id: 'route_c_mountain_slope'"))
 
 console.log('\n3. Five obstacle type coverage')
 check('height_limit obstacle', fileContains(routeData, "type: 'height_limit'"))
-check('narrow_section obstacle', fileContains(routeData, "type: 'narrow_section'"))
+check(
+  'narrow_section obstacle',
+  fileContains(routeData, "type: 'narrow_section'"),
+)
 check('slope obstacle', fileContains(routeData, "type: 'slope'"))
 check('curve obstacle', fileContains(routeData, "type: 'curve'"))
 check('bridge obstacle', fileContains(routeData, "type: 'bridge'"))
@@ -102,10 +136,22 @@ check('Measurement panel component', fileContains(page, 'MeasurementPanel'))
 console.log('\n5. Measurement tool checks')
 const meas = 'src/domain/measurements.ts'
 check('Measurement module exists', fileExists(meas))
-check('Distance calculation function', fileContains(meas, 'export function calculateDistance'))
-check('Height calculation function', fileContains(meas, 'export function calculateHeight'))
-check('Slope calculation function', fileContains(meas, 'export function calculateSlopePercent'))
-check('Curve parameter function', fileContains(meas, 'export function createCurveParameterResult'))
+check(
+  'Distance calculation function',
+  fileContains(meas, 'export function calculateDistance'),
+)
+check(
+  'Height calculation function',
+  fileContains(meas, 'export function calculateHeight'),
+)
+check(
+  'Slope calculation function',
+  fileContains(meas, 'export function calculateSlopePercent'),
+)
+check(
+  'Curve parameter function',
+  fileContains(meas, 'export function createCurveParameterResult'),
+)
 check(
   'Bridge information function',
   fileContains(meas, 'export function createBridgeInfoMeasurementResult'),
@@ -114,13 +160,22 @@ check(
 console.log('\n6. Measurement draft store checks')
 const store = 'src/stores/route-survey/routeSurveyStore.ts'
 check('Store file exists', fileExists(store))
-check('upsertMeasurementDraft function', fileContains(store, 'upsertMeasurementDraft'))
+check(
+  'upsertMeasurementDraft function',
+  fileContains(store, 'upsertMeasurementDraft'),
+)
 check('bridge type support', fileContains(store, "'bridge'"))
 check('curve type support', fileContains(store, "'curve'"))
 
 console.log('\n7. Measurement UI checks')
-check('Height measurement result display', fileContains(page, 'measurement-value'))
-check('Distance measurement result display', fileContains(page, 'measurement-result'))
+check(
+  'Height measurement result display',
+  fileContains(page, 'measurement-value'),
+)
+check(
+  'Distance measurement result display',
+  fileContains(page, 'measurement-result'),
+)
 check('Slope process display', fileContains(page, 'measurement-process'))
 check('Curve radius input', fileContains(page, 'curve-radius-input'))
 check('Curve angle input', fileContains(page, 'curve-angle-input'))
@@ -133,18 +188,36 @@ check('Retake curve button', fileContains(page, 'btn-retake-curve'))
 check('Clear bridge button', fileContains(page, 'btn-clear-bridge'))
 
 console.log('\n8. Day64-Day65 integrated rule checks')
-check('Height clearance rule module', fileExists('src/domain/heightClearance.ts'))
+check(
+  'Height clearance rule module',
+  fileExists('src/domain/heightClearance.ts'),
+)
 check('Height clearance panel', fileContains(page, 'height-clearance-panel'))
-check('Circular curve rule module', fileExists('src/domain/circularCurveClearance.ts'))
+check(
+  'Circular curve rule module',
+  fileExists('src/domain/circularCurveClearance.ts'),
+)
 check('Circular curve panel', fileContains(page, 'circular-curve-panel'))
 
 console.log('\n9. Test file checks')
 check('Measurement module tests', fileExists('src/domain/measurements.test.ts'))
-check('Route page tests', fileExists('src/pages/route-survey/RouteSurveyPage.test.tsx'))
-check('Store tests', fileExists('src/stores/route-survey/routeSurveyStore.test.ts'))
-check('Day63 acceptance tests', fileExists('tests/unit/day63-route-survey-tools-acceptance.test.tsx'))
+check(
+  'Route page tests',
+  fileExists('src/pages/route-survey/RouteSurveyPage.test.tsx'),
+)
+check(
+  'Store tests',
+  fileExists('src/stores/route-survey/routeSurveyStore.test.ts'),
+)
+check(
+  'Day63 acceptance tests',
+  fileExists('tests/unit/day63-route-survey-tools-acceptance.test.tsx'),
+)
 check('Day64 rule tests', fileExists('src/domain/heightClearance.test.ts'))
-check('Day65 rule tests', fileExists('src/domain/circularCurveClearance.test.ts'))
+check(
+  'Day65 rule tests',
+  fileExists('src/domain/circularCurveClearance.test.ts'),
+)
 
 console.log('\n10. Package script checks')
 const pkg = JSON.parse(readFileSync(join(root, 'package.json'), 'utf-8'))

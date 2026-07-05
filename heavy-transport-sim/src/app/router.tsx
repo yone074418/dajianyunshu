@@ -21,6 +21,19 @@ import TrailerAxleColumnAssemblyPage from '../pages/trailer-assembly/TrailerAxle
 import HydraulicThreePointSelectionPage from '../pages/hydraulic-support/HydraulicThreePointSelectionPage'
 import HydraulicValveCircuitPage from '../pages/hydraulic-valves/HydraulicValveCircuitPage'
 import AxleLoadRulePage from '../pages/axle-load/AxleLoadRulePage'
+import CargoPlacementPage from '../pages/cargo-placement/CargoPlacementPage'
+import CenterOfGravityPage from '../pages/center-of-gravity/CenterOfGravityPage'
+import LoadFeedbackPage from '../pages/load-feedback/LoadFeedbackPage'
+import PlacementTolerancePage from '../pages/placement-tolerance/PlacementTolerancePage'
+import LoadingRecoveryPage from '../pages/loading-recovery/LoadingRecoveryPage'
+import LoadingScorePage from '../pages/loading-score/LoadingScorePage'
+import LashingToolPage from '../pages/lashing-tools/LashingToolPage'
+import LashingPreparationSequencePage from '../pages/lashing-sequence/LashingPreparationSequencePage'
+import LashingPointSelectionPage from '../pages/lashing-points/LashingPointSelectionPage'
+import WireRopeConnectionPage from '../pages/wire-rope-connection/WireRopeConnectionPage'
+import LashingRuleCheckPage from '../pages/lashing-rules/LashingRuleCheckPage'
+import LashingFinishPage from '../pages/lashing-finish/LashingFinishPage'
+import TransportSummaryPage from '../pages/transport-summary/TransportSummaryPage'
 import AuthGuard from './AuthGuard'
 import RoleGuard from './RoleGuard'
 
@@ -171,6 +184,136 @@ export const router = createBrowserRouter([
           <AuthGuard>
             <RoleGuard>
               <AxleLoadRulePage />
+            </RoleGuard>
+          </AuthGuard>
+        ),
+      },
+      {
+        path: 'student/cargo-placement',
+        element: (
+          <AuthGuard>
+            <RoleGuard>
+              <CargoPlacementPage />
+            </RoleGuard>
+          </AuthGuard>
+        ),
+      },
+      {
+        path: 'student/center-of-gravity',
+        element: (
+          <AuthGuard>
+            <RoleGuard>
+              <CenterOfGravityPage />
+            </RoleGuard>
+          </AuthGuard>
+        ),
+      },
+      {
+        path: 'student/load-feedback',
+        element: (
+          <AuthGuard>
+            <RoleGuard>
+              <LoadFeedbackPage />
+            </RoleGuard>
+          </AuthGuard>
+        ),
+      },
+      {
+        path: 'student/placement-tolerance',
+        element: (
+          <AuthGuard>
+            <RoleGuard>
+              <PlacementTolerancePage />
+            </RoleGuard>
+          </AuthGuard>
+        ),
+      },
+      {
+        path: 'student/loading-recovery',
+        element: (
+          <AuthGuard>
+            <RoleGuard>
+              <LoadingRecoveryPage />
+            </RoleGuard>
+          </AuthGuard>
+        ),
+      },
+      {
+        path: 'student/loading-score',
+        element: (
+          <AuthGuard>
+            <RoleGuard>
+              <LoadingScorePage />
+            </RoleGuard>
+          </AuthGuard>
+        ),
+      },
+      {
+        path: 'student/lashing-tools',
+        element: (
+          <AuthGuard>
+            <RoleGuard>
+              <LashingToolPage />
+            </RoleGuard>
+          </AuthGuard>
+        ),
+      },
+      {
+        path: 'student/lashing-sequence',
+        element: (
+          <AuthGuard>
+            <RoleGuard>
+              <LashingPreparationSequencePage />
+            </RoleGuard>
+          </AuthGuard>
+        ),
+      },
+      {
+        path: 'student/lashing-points',
+        element: (
+          <AuthGuard>
+            <RoleGuard>
+              <LashingPointSelectionPage />
+            </RoleGuard>
+          </AuthGuard>
+        ),
+      },
+      {
+        path: 'student/wire-rope-connection',
+        element: (
+          <AuthGuard>
+            <RoleGuard>
+              <WireRopeConnectionPage />
+            </RoleGuard>
+          </AuthGuard>
+        ),
+      },
+      {
+        path: 'student/lashing-rules',
+        element: (
+          <AuthGuard>
+            <RoleGuard>
+              <LashingRuleCheckPage />
+            </RoleGuard>
+          </AuthGuard>
+        ),
+      },
+      {
+        path: 'student/lashing-finish',
+        element: (
+          <AuthGuard>
+            <RoleGuard>
+              <LashingFinishPage />
+            </RoleGuard>
+          </AuthGuard>
+        ),
+      },
+      {
+        path: 'student/transport-summary',
+        element: (
+          <AuthGuard>
+            <RoleGuard>
+              <TransportSummaryPage />
             </RoleGuard>
           </AuthGuard>
         ),

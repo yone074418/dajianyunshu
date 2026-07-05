@@ -1,8 +1,18 @@
 import { useState, useCallback } from 'react'
 import { SceneCanvas } from '../../scene'
 
+const CATEGORIES = [
+  { id: undefined, label: '全部' },
+  { id: 'cargo', label: '货物' },
+  { id: 'vehicle', label: '车辆' },
+  { id: 'obstacle', label: '障碍' },
+  { id: 'route', label: '路线' },
+  { id: 'tool', label: '工具' },
+]
+
 export default function ScenePreviewPage() {
   const [stepId, setStepId] = useState(1)
+  const [category, setCategory] = useState<string | undefined>(undefined)
 
   const handleSwitchStep = useCallback((newStep: number) => {
     setStepId(newStep)
@@ -12,9 +22,36 @@ export default function ScenePreviewPage() {
     <div style={{ padding: '20px', maxWidth: '1200px', margin: '0 auto' }}>
       <h1>场景预览</h1>
       <p style={{ color: '#666', fontSize: '14px' }}>
-        Day40-Day41 三维底座验证 —
-        支持观察/漫游切换、键盘移动、安全边界、步骤切换、场景卸载和资源清理。
+        三维模型查看器 — 支持观察/漫游切换、分类筛选、模型点选查看详情。
       </p>
+      <div
+        style={{
+          marginBottom: '12px',
+          display: 'flex',
+          gap: '8px',
+          alignItems: 'center',
+          flexWrap: 'wrap',
+        }}
+      >
+        <span style={{ fontSize: '13px', color: '#888' }}>分类：</span>
+        {CATEGORIES.map((cat) => (
+          <button
+            key={cat.id ?? 'all'}
+            onClick={() => setCategory(cat.id)}
+            style={{
+              padding: '6px 16px',
+              border: `1px solid ${category === cat.id ? '#3d85c6' : '#ccc'}`,
+              borderRadius: '4px',
+              background: category === cat.id ? '#3d85c6' : '#fff',
+              color: category === cat.id ? '#fff' : '#333',
+              cursor: 'pointer',
+              fontSize: '13px',
+            }}
+          >
+            {cat.label}
+          </button>
+        ))}
+      </div>
       <div
         style={{
           marginBottom: '12px',
@@ -23,23 +60,7 @@ export default function ScenePreviewPage() {
           alignItems: 'center',
         }}
       >
-        <button
-          data-testid="reset-camera"
-          style={{
-            padding: '8px 20px',
-            border: '1px solid #3d85c6',
-            borderRadius: '4px',
-            background: '#fff',
-            color: '#3d85c6',
-            cursor: 'pointer',
-            fontSize: '14px',
-          }}
-        >
-          重置视角
-        </button>
-        <span style={{ fontSize: '13px', color: '#888', marginLeft: '8px' }}>
-          步骤切换：
-        </span>
+        <span style={{ fontSize: '13px', color: '#888' }}>步骤：</span>
         {[1, 2, 3, 4, 5].map((step) => (
           <button
             key={step}
@@ -58,12 +79,6 @@ export default function ScenePreviewPage() {
             步骤 {step}
           </button>
         ))}
-        <span
-          data-testid="current-step"
-          style={{ fontSize: '12px', color: '#666', marginLeft: '8px' }}
-        >
-          当前步骤: {stepId}
-        </span>
       </div>
       <div
         style={{
@@ -72,7 +87,11 @@ export default function ScenePreviewPage() {
           overflow: 'hidden',
         }}
       >
-        <SceneCanvas key={`step-${stepId}`} sceneKey={`step-${stepId}`} />
+        <SceneCanvas
+          key={`step-${stepId}-${category ?? 'all'}`}
+          sceneKey={`step-${stepId}-${category ?? 'all'}`}
+          categoryFilter={category}
+        />
       </div>
     </div>
   )

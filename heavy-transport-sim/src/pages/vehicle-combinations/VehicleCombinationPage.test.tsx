@@ -281,6 +281,60 @@ describe('Animation player', () => {
     expect(screen.getByTestId('component-trailer')).toBeInTheDocument()
     expect(screen.getByTestId('component-cargo')).toBeInTheDocument()
   })
+
+  it('should render a visual vehicle scene that changes with animation steps', () => {
+    render(<VehicleCombinationPage />)
+    fireEvent.click(screen.getByTestId('option-card-full_trailer_combination'))
+
+    expect(screen.getByTestId('vehicle-animation-scene')).toBeInTheDocument()
+    expect(screen.getByTestId('vehicle-visual-tractor')).toHaveAttribute(
+      'data-motion-state',
+      'idle',
+    )
+
+    fireEvent.click(screen.getByTestId('btn-play'))
+    expect(screen.getByTestId('vehicle-visual-tractor')).toHaveAttribute(
+      'data-motion-state',
+      'approach',
+    )
+
+    act(() => {
+      vi.advanceTimersByTime(2000)
+    })
+    expect(screen.getByTestId('vehicle-visual-drawbar')).toHaveAttribute(
+      'data-motion-state',
+      'connect',
+    )
+  })
+
+  it('should render distinct visual scenes for each combination type', () => {
+    render(<VehicleCombinationPage />)
+
+    fireEvent.click(screen.getByTestId('option-card-full_trailer_combination'))
+    expect(screen.getByTestId('vehicle-animation-scene')).toHaveAttribute(
+      'data-combination-type',
+      'full_trailer',
+    )
+    expect(screen.getByTestId('vehicle-visual-drawbar')).toBeInTheDocument()
+
+    fireEvent.click(screen.getByTestId('option-card-semi_trailer_combination'))
+    expect(screen.getByTestId('vehicle-animation-scene')).toHaveAttribute(
+      'data-combination-type',
+      'semi_trailer',
+    )
+    expect(screen.getByTestId('vehicle-visual-saddle')).toBeInTheDocument()
+
+    fireEvent.click(
+      screen.getByTestId('option-card-self_propelled_modular_transporter'),
+    )
+    expect(screen.getByTestId('vehicle-animation-scene')).toHaveAttribute(
+      'data-combination-type',
+      'self_propelled_axle',
+    )
+    expect(
+      screen.getByTestId('vehicle-visual-module-joint'),
+    ).toBeInTheDocument()
+  })
 })
 
 describe('Different animations for each combination', () => {

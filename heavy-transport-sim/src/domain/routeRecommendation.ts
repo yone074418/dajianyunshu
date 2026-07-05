@@ -1,5 +1,25 @@
 import { z } from 'zod'
 import type { SurveyRoute, RouteObstacle } from './surveyRoutes'
+import {
+  evaluateHeightClearance,
+  type HeightClearanceRuleResult,
+} from './heightClearance'
+import {
+  evaluateCircularCurveClearance,
+  type CircularCurveClearanceResult,
+} from './circularCurveClearance'
+import {
+  evaluateRightAngleCurveClearance,
+  type RightAngleCurveClearanceResult,
+} from './rightAngleCurveClearance'
+import {
+  evaluateSlopeTraction,
+  type SlopeTractionRuleResult,
+} from './slopeTraction'
+import {
+  evaluateBridgeBearing,
+  type BridgeBearingRuleResult,
+} from './bridgeBearing'
 
 const nonEmptyString = z.string().trim().min(1)
 
@@ -301,6 +321,294 @@ export function createNotCheckedSummary(
     editableItems: getEditableItemsForObstacle(obstacle.type, 'not_checked'),
     severity: 'blocked',
   }
+}
+
+type TeachingRuleResult =
+  | HeightClearanceRuleResult
+  | CircularCurveClearanceResult
+  | RightAngleCurveClearanceResult
+  | SlopeTractionRuleResult
+  | BridgeBearingRuleResult
+
+const DEFAULT_TEACHING_VEHICLE = {
+  totalLengthM: 16,
+  totalWidthM: 2.55,
+  minTurningRadiusM: 12,
+  totalTransportHeightM: 4.8,
+  totalMassT: 168,
+  axleLines: 12,
+  tractorCount: 2,
+  tractionForcePerTractorKN: 300,
+}
+
+function numberPlaceholder(
+  obstacle: RouteObstacle,
+  key: string,
+): number | undefined {
+  const value = obstacle.measurementPlaceholders[key]
+  return typeof value === 'number' && Number.isFinite(value) ? value : undefined
+}
+
+function stringPlaceholder(
+  obstacle: RouteObstacle,
+  key: string,
+): string | undefined {
+  const value = obstacle.measurementPlaceholders[key]
+  return typeof value === 'string' && value.trim() !== ''
+    ? value.trim()
+    : undefined
+}
+
+function bridgeLoadLimitForTeaching(obstacle: RouteObstacle): number {
+  const measuredLimit = numberPlaceholder(obstacle, 'bridgeLoadCapacity')
+  if (measuredLimit !== undefined) return measuredLimit
+  const bridgeKind = stringPlaceholder(obstacle, 'bridgeKind')
+  if (bridgeKind === 'small_bridge') return 150
+  if (obstacle.riskLevel === 'high') return 220
+  return 180
+}
+
+function summaryFromRuleResult(
+  routeId: string,
+  obstacle: RouteObstacle,
+  obstacleType: ObstacleConclusionSummary['obstacleType'],
+  result: TeachingRuleResult,
+): ObstacleConclusionSummary {
+  const reason =
+    'summary' in result && result.summary
+      ? result.summary
+      : 'reason' in result
+        ? result.reason
+        : result.nextAction
+  const teachingNote =
+    'teachingSimplificationNotice' in result
+      ? result.teachingSimplificationNotice
+      : result.teachingNote
+
+  return {
+    routeId,
+    obstacleId: obstacle.id,
+    obstacleName: obstacle.name,
+    obstacleType,
+    ruleId: result.ruleId,
+    status: result.status,
+    passed: result.passed,
+    reason,
+    teachingNote,
+    editableItems: getEditableItemsForObstacle(obstacle.type, result.status),
+    severity: determineSeverity(result.status),
+  }
+}
+
+function buildHeightSummary(
+  route: SurveyRoute,
+  obstacle: RouteObstacle,
+): ObstacleConclusionSummary {
+  const result = evaluateHeightClearance({
+    routeId: route.id,
+    obstacleId: obstacle.id,
+    obstacleName: obstacle.name,
+    measuredClearanceHeightM:
+      numberPlaceholder(obstacle, 'measuredHeight') ??
+      numberPlaceholder(obstacle, 'markedHeight') ??
+      5,
+    totalTransportHeightM:
+      numberPlaceholder(obstacle, 'vehiclePlusCargoHeight') ??
+      DEFAULT_TEACHING_VEHICLE.totalTransportHeightM,
+    safetyMarginM: 0.2,
+    measurementSource: 'teaching_config',
+  })
+  return summaryFromRuleResult(route.id, obstacle, 'height_limit', result)
+}
+
+function buildCurveSummary(
+  route: SurveyRoute,
+  obstacle: RouteObstacle,
+): ObstacleConclusionSummary {
+  const curveKind =
+    stringPlaceholder(obstacle, 'curveKind') === 'right_angle_curve'
+      ? 'right_angle_curve'
+      : 'circular_curve'
+  const entranceWidthM = numberPlaceholder(obstacle, 'entranceWidth') ?? 5
+  const exitWidthM = numberPlaceholder(obstacle, 'exitWidth') ?? 4.5
+  const angleDeg = numberPlaceholder(obstacle, 'curveAngleDeg') ?? 90
+
+  if (curveKind === 'right_angle_curve') {
+    const result = evaluateRightAngleCurveClearance({
+      routeId: route.id,
+      obstacleId: obstacle.id,
+      obstacleName: obstacle.name,
+      curveKind,
+      vehicle: DEFAULT_TEACHING_VEHICLE,
+      curve: {
+        angleDeg,
+        entranceWidthM,
+        exitWidthM,
+        cornerEffectiveWidthM: numberPlaceholder(obstacle, 'roadWidth'),
+      },
+      safetyMarginM: 0.3,
+      measurementSource: 'teaching_config',
+    })
+    return summaryFromRuleResult(
+      route.id,
+      obstacle,
+      'right_angle_curve',
+      result,
+    )
+  }
+
+  const result = evaluateCircularCurveClearance({
+    routeId: route.id,
+    obstacleId: obstacle.id,
+    obstacleName: obstacle.name,
+    curveKind,
+    vehicle: DEFAULT_TEACHING_VEHICLE,
+    curve: {
+      radiusM: numberPlaceholder(obstacle, 'innerRadius') ?? 18,
+      angleDeg,
+      entranceWidthM,
+      exitWidthM,
+      effectiveWidthM: numberPlaceholder(obstacle, 'roadWidth'),
+    },
+    safetyMarginM: 0.3,
+    measurementSource: 'teaching_config',
+  })
+  return summaryFromRuleResult(route.id, obstacle, 'circular_curve', result)
+}
+
+function buildSlopeSummary(
+  route: SurveyRoute,
+  obstacle: RouteObstacle,
+): ObstacleConclusionSummary {
+  const isHighRisk = obstacle.riskLevel === 'high'
+  const result = evaluateSlopeTraction({
+    routeId: route.id,
+    obstacleId: obstacle.id,
+    obstacleName: obstacle.name,
+    slope: {
+      slopePercent:
+        numberPlaceholder(obstacle, 'slopePercent') ?? (isHighRisk ? 28 : 7.5),
+      horizontalDistanceM: numberPlaceholder(obstacle, 'horizontalDistance'),
+      verticalDistanceM: numberPlaceholder(obstacle, 'verticalRise'),
+    },
+    vehicle: {
+      totalMassT: isHighRisk ? 220 : DEFAULT_TEACHING_VEHICLE.totalMassT,
+      tractorCount: DEFAULT_TEACHING_VEHICLE.tractorCount,
+      tractionForcePerTractorKN:
+        DEFAULT_TEACHING_VEHICLE.tractionForcePerTractorKN,
+      drivetrainEfficiency: 0.85,
+      rollingResistanceCoefficient: 0.015,
+    },
+    safetyFactor: 1.1,
+    measurementSource: 'teaching_config',
+  })
+  return summaryFromRuleResult(route.id, obstacle, 'slope', result)
+}
+
+function buildBridgeSummary(
+  route: SurveyRoute,
+  obstacle: RouteObstacle,
+): ObstacleConclusionSummary {
+  const result = evaluateBridgeBearing({
+    routeId: route.id,
+    obstacleId: obstacle.id,
+    obstacleName: obstacle.name,
+    bridge: {
+      bridgeName: obstacle.name,
+      bridgeKind: stringPlaceholder(obstacle, 'bridgeKind') as
+        | 'small_bridge'
+        | 'medium_bridge'
+        | 'large_bridge'
+        | 'culvert_bridge'
+        | 'temporary_bridge'
+        | undefined,
+      loadLimitT: bridgeLoadLimitForTeaching(obstacle),
+      deckWidthM: numberPlaceholder(obstacle, 'deckWidth'),
+      bridgeLengthM: numberPlaceholder(obstacle, 'bridgeLength'),
+    },
+    vehicle: {
+      totalMassT:
+        numberPlaceholder(obstacle, 'vehiclePlusCargoWeight') ??
+        DEFAULT_TEACHING_VEHICLE.totalMassT,
+      axleLines: DEFAULT_TEACHING_VEHICLE.axleLines,
+    },
+    safetyFactor: 1.1,
+    measurementSource: 'teaching_config',
+  })
+  return summaryFromRuleResult(route.id, obstacle, 'bridge', result)
+}
+
+function buildNarrowSectionSummary(
+  route: SurveyRoute,
+  obstacle: RouteObstacle,
+): ObstacleConclusionSummary {
+  const vehicleWidth =
+    numberPlaceholder(obstacle, 'vehicleWidth') ??
+    DEFAULT_TEACHING_VEHICLE.totalWidthM
+  const roadWidth =
+    numberPlaceholder(obstacle, 'roadWidth') ??
+    (obstacle.riskLevel === 'high' ? 2.8 : 4.2)
+  const requiredWidth = vehicleWidth + 0.5
+  const margin = Math.round((roadWidth - requiredWidth) * 100) / 100
+  const status: ObstacleConclusionStatus =
+    margin < -0.001
+      ? 'fail'
+      : Math.abs(margin) < 0.001
+        ? 'pass_with_warning'
+        : 'pass'
+
+  return {
+    routeId: route.id,
+    obstacleId: obstacle.id,
+    obstacleName: obstacle.name,
+    obstacleType: 'narrow_section',
+    ruleId: 'narrow_section_teaching_width',
+    status,
+    passed: status !== 'fail',
+    reason: `Teaching width check: road width ${roadWidth.toFixed(
+      2,
+    )} m, required width ${requiredWidth.toFixed(
+      2,
+    )} m, margin ${margin.toFixed(2)} m.`,
+    teachingNote:
+      'Teaching simplified narrow-section width check; it does not replace field traffic control review.',
+    editableItems: getEditableItemsForObstacle(obstacle.type, status),
+    severity: determineSeverity(status),
+  }
+}
+
+export function buildTeachingRouteObstacleSummaries(
+  route: SurveyRoute,
+): ObstacleConclusionSummary[] {
+  return route.obstacles.map((obstacle) => {
+    switch (obstacle.type) {
+      case 'height_limit':
+        return buildHeightSummary(route, obstacle)
+      case 'curve':
+        return buildCurveSummary(route, obstacle)
+      case 'slope':
+        return buildSlopeSummary(route, obstacle)
+      case 'bridge':
+        return buildBridgeSummary(route, obstacle)
+      case 'narrow_section':
+        return buildNarrowSectionSummary(route, obstacle)
+      default:
+        return createNotCheckedSummary(route.id, obstacle)
+    }
+  })
+}
+
+export function buildTeachingRouteRecommendations(
+  routes: SurveyRoute[],
+): RouteRecommendationResult[] {
+  return rankRouteRecommendations(
+    routes.map((route) =>
+      buildRouteRecommendation(
+        route,
+        buildTeachingRouteObstacleSummaries(route),
+      ),
+    ),
+  )
 }
 
 export function determineRouteFinalStatus(

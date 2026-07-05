@@ -1,5 +1,6 @@
 import SelectableModel from './SelectableModel'
 import HighlightMesh from './HighlightMesh'
+import GLBModel from './GLBModel'
 import type { SceneObjectMeta } from './sceneObjectMeta'
 
 interface PlaceholderModelsProps {
@@ -21,11 +22,40 @@ export default function PlaceholderModels({
 }: PlaceholderModelsProps) {
   return (
     <group>
-      {objects.map((meta, index) => {
-        const x = (index - 1) * 4
+      {objects.map((meta) => {
         const isHovered = hoveredObjectId === meta.id
         const isSelected = selectedObjectId === meta.id
 
+        if (meta.modelPath) {
+          return (
+            <SelectableModel
+              key={meta.id}
+              meta={meta}
+              onPointerOver={onPointerOver}
+              onPointerOut={onPointerOut}
+              onClick={onClick}
+            >
+              <GLBModel
+                modelPath={meta.modelPath}
+                scale={meta.scale ?? 1}
+                position={meta.position ?? [0, 0, 0]}
+              />
+              {isSelected && (
+                <HighlightMesh
+                  isHovered={isHovered}
+                  isSelected={isSelected}
+                  baseColor="#ffffff"
+                  hoverColor="#ffffff"
+                  selectedColor="#4a90d9"
+                >
+                  <sphereGeometry args={[0.1, 16, 16]} />
+                </HighlightMesh>
+              )}
+            </SelectableModel>
+          )
+        }
+
+        const x = (objects.indexOf(meta) - 1) * 4
         return (
           <SelectableModel
             key={meta.id}

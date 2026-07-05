@@ -25,6 +25,14 @@ vi.mock('@react-three/drei', () => ({
   ),
   Grid: () => <div data-testid="grid" />,
   OrbitControls: () => <div data-testid="orbit-controls" />,
+  useGLTF: Object.assign(
+    () => ({
+      scene: {
+        clone: () => ({}),
+      },
+    }),
+    { preload: vi.fn() },
+  ),
 }))
 
 vi.mock('@react-three/rapier', () => ({
@@ -66,7 +74,7 @@ describe('ScenePreviewPage', () => {
 
   it('should render description', () => {
     render(<ScenePreviewPage />)
-    expect(screen.getByText(/Day40-Day41 三维底座验证/)).toBeInTheDocument()
+    expect(screen.getByText(/三维模型查看器/)).toBeInTheDocument()
   })
 
   it('should render scene canvas', () => {
@@ -74,10 +82,11 @@ describe('ScenePreviewPage', () => {
     expect(screen.getByTestId('scene-canvas')).toBeInTheDocument()
   })
 
-  it('should render reset camera button', () => {
+  it('should render category filter buttons', () => {
     render(<ScenePreviewPage />)
-    expect(screen.getByTestId('reset-camera')).toBeInTheDocument()
-    expect(screen.getByText('重置视角')).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: '全部' })).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: '货物' })).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: '车辆' })).toBeInTheDocument()
   })
 
   it('should render step buttons', () => {
@@ -89,15 +98,19 @@ describe('ScenePreviewPage', () => {
     expect(screen.getByTestId('step-5')).toBeInTheDocument()
   })
 
-  it('should show current step as 1 by default', () => {
+  it('should highlight step 1 by default', () => {
     render(<ScenePreviewPage />)
-    expect(screen.getByTestId('current-step')).toHaveTextContent('当前步骤: 1')
+    expect(screen.getByTestId('step-1')).toHaveStyle({
+      background: '#3d85c6',
+    })
   })
 
-  it('should switch step on button click', () => {
+  it('should highlight selected step on button click', () => {
     render(<ScenePreviewPage />)
     fireEvent.click(screen.getByTestId('step-3'))
-    expect(screen.getByTestId('current-step')).toHaveTextContent('当前步骤: 3')
+    expect(screen.getByTestId('step-3')).toHaveStyle({
+      background: '#3d85c6',
+    })
   })
 
   it('should still have only one canvas after step switch', () => {
