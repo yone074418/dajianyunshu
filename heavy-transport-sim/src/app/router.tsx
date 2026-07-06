@@ -17,6 +17,9 @@ import TrailerSelectionPage from '../pages/trailer-selection/TrailerSelectionPag
 import ConfigurationRulePage from '../pages/configuration-rules/ConfigurationRulePage'
 import ConfigurationTimelinePage from '../pages/teacher/ConfigurationTimelinePage'
 import RouteSurveyPage from '../pages/route-survey/RouteSurveyPage'
+import ExperimentCompletionPage from '../pages/experiment-completion/ExperimentCompletionPage'
+import ExperimentReplayPage from '../pages/experiment-replay/ExperimentReplayPage'
+import NewAttemptPage from '../pages/new-attempt/NewAttemptPage'
 import AuthGuard from './AuthGuard'
 import RoleGuard from './RoleGuard'
 
@@ -147,6 +150,36 @@ export const router = createBrowserRouter([
           <AuthGuard>
             <RoleGuard>
               <ExperimentPage />
+            </RoleGuard>
+          </AuthGuard>
+        ),
+      },
+      {
+        path: 'student/experiments/:attemptId/completed',
+        element: (
+          <AuthGuard>
+            <RoleGuard>
+              <ExperimentCompletionPage />
+            </RoleGuard>
+          </AuthGuard>
+        ),
+      },
+      {
+        path: 'student/experiments/:attemptId/replay',
+        element: (
+          <AuthGuard>
+            <RoleGuard>
+              <ExperimentReplayPage />
+            </RoleGuard>
+          </AuthGuard>
+        ),
+      },
+      {
+        path: 'student/experiments/:parentAttemptId/new-attempt',
+        element: (
+          <AuthGuard>
+            <RoleGuard>
+              <NewAttemptPage />
             </RoleGuard>
           </AuthGuard>
         ),
