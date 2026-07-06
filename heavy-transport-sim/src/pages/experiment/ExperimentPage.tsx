@@ -96,13 +96,12 @@ export default function ExperimentPage() {
         dataSnapshot: { stageId, completedAt: new Date().toISOString() },
       })
       setStatus(`${STAGE_NAMES[stageId]} 已保存完成`)
+      setResumeState(null)
 
       const updated = await getActiveAttemptForStudent(profile.id)
       if (updated) {
         setActiveAttempt(updated)
       } else {
-        setActiveAttempt(null)
-        setResumeState(null)
         setStatus('所有阶段已完成！')
       }
     } catch (e) {

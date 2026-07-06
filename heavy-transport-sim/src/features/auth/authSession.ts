@@ -48,6 +48,31 @@ export function getRoleHomePath(role: UserRole): string {
 }
 
 export async function getCurrentProfile(): Promise<AuthProfile | null> {
+  // Check mock auth from Zustand store (sessionStorage) first
+  if (typeof sessionStorage !== 'undefined') {
+    const savedUser = sessionStorage.getItem('auth_user')
+    if (savedUser) {
+      try {
+        const user = JSON.parse(savedUser) as {
+          id: string
+          email: string
+          role: string
+          name: string
+        }
+        if (user && user.id && user.role) {
+          return {
+            id: user.id,
+            displayName: user.name || user.email,
+            role: user.role as UserRole,
+          }
+        }
+      } catch {
+        // Ignore parse errors
+      }
+    }
+  }
+
+  // Fall back to Supabase auth
   const sessionResult = await supabase.auth.getSession()
 
   if (sessionResult.error || !sessionResult.data.session?.user.id) {

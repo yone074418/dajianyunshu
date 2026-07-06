@@ -22,9 +22,25 @@ const MOCK_USERS: Record<string, { password: string; user: User }> = {
   },
 }
 
+// Check sessionStorage for existing session on load
+function getInitialUser(): User | null {
+  if (typeof sessionStorage === 'undefined') return null
+  try {
+    const savedUser = sessionStorage.getItem('auth_user')
+    if (savedUser) {
+      return JSON.parse(savedUser) as User
+    }
+  } catch {
+    // Ignore parse errors
+  }
+  return null
+}
+
+const initialUser = getInitialUser()
+
 export const useAuthStore = create<AuthStore>((set) => ({
-  user: null,
-  isAuthenticated: false,
+  user: initialUser,
+  isAuthenticated: Boolean(initialUser),
   isLoading: false,
   error: null,
 
