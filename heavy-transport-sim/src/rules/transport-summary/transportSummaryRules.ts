@@ -44,7 +44,8 @@ const completedPriorResultOverrides: Parameters<
     exists: true,
     passed: true,
     traceable: true,
-    summary: '已完成绑扎工具、准备顺序、绑扎点、钢丝绳连接、布置规则和收尾操作。',
+    summary:
+      '已完成绑扎工具、准备顺序、绑扎点、钢丝绳连接、布置规则和收尾操作。',
     sourceRecordId: 'day91-lashing-module-acceptance',
   },
 }

@@ -98,8 +98,9 @@ describe('TransportSummaryPage', () => {
   it('displays teaching scope: Day93 handoff', () => {
     render(<TransportSummaryPage />)
     expect(
-      screen.getAllByText(/Day93 运输前复验页面已由 \/student\/transport-precheck 承接/)
-        .length,
+      screen.getAllByText(
+        /Day93 运输前复验页面已由 \/student\/transport-precheck 承接/,
+      ).length,
     ).toBeGreaterThan(0)
   })
 
