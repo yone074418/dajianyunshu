@@ -99,7 +99,9 @@ test.describe('Day92 Transport Summary', () => {
     ).toBeVisible()
     await expect(
       page
-        .getByText(/Day93 运输前复验页面已由 \/student\/transport-precheck 承接/)
+        .getByText(
+          /Day93 运输前复验页面已由 \/student\/transport-precheck 承接/,
+        )
         .first(),
     ).toBeVisible()
   })

@@ -28,7 +28,11 @@ interface SceneCanvasProps {
   categoryFilter?: string
 }
 
-export default function SceneCanvas({ style, sceneKey, categoryFilter }: SceneCanvasProps) {
+export default function SceneCanvas({
+  style,
+  sceneKey,
+  categoryFilter,
+}: SceneCanvasProps) {
   const [retryKey, setRetryKey] = useState(0)
   const mode = useSceneViewMode((s) => s.mode)
   const {
