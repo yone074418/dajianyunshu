@@ -42,6 +42,7 @@ import TransportFailureResultPage from '../pages/transport-failure-result/Transp
 import ExperimentCompletionPage from '../pages/experiment-completion/ExperimentCompletionPage'
 import ExperimentReplayPage from '../pages/experiment-replay/ExperimentReplayPage'
 import NewAttemptPage from '../pages/new-attempt/NewAttemptPage'
+import StudentResultPage from '../pages/student-result/StudentResultPage'
 import AuthGuard from './AuthGuard'
 import RoleGuard from './RoleGuard'
 
@@ -372,6 +373,16 @@ export const router = createBrowserRouter([
           <AuthGuard>
             <RoleGuard>
               <NewAttemptPage />
+            </RoleGuard>
+          </AuthGuard>
+        ),
+      },
+      {
+        path: 'student/result/:attemptId',
+        element: (
+          <AuthGuard>
+            <RoleGuard>
+              <StudentResultPage />
             </RoleGuard>
           </AuthGuard>
         ),
