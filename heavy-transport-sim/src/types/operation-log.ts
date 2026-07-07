@@ -106,3 +106,47 @@ export interface CreateOperationLogInput {
   result: OperationResult
   metadata?: Record<string, unknown>
 }
+
+// ─── 日志提交状态 ────────────────────────────────────────────────────────────
+
+export const LOG_SUBMIT_STATUSES = [
+  'pending',
+  'submitting',
+  'submitted',
+  'failed',
+  'retrying',
+] as const
+
+export type LogSubmitStatus = (typeof LOG_SUBMIT_STATUSES)[number]
+
+// ─── 队列日志条目 ────────────────────────────────────────────────────────────
+
+export interface QueuedOperationLog {
+  id: string
+  eventId: string
+  userId: string
+  attemptId: string
+  step: OperationStep
+  action: OperationAction
+  result: OperationResult
+  submitStatus: LogSubmitStatus
+  retryCount: number
+  createdAt: string
+  submittedAt?: string
+  metadata?: Record<string, unknown>
+  lastError?: string
+}
+
+// ─── 批量提交结果 ────────────────────────────────────────────────────────────
+
+export interface BatchSubmitResult {
+  successIds: string[]
+  failedIds: string[]
+  alreadySubmittedIds: string[]
+}
+
+// ─── 远程存储接口 ────────────────────────────────────────────────────────────
+
+export interface LogRemoteStorage {
+  batchSubmit(logs: QueuedOperationLog[]): Promise<BatchSubmitResult>
+}
