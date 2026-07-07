@@ -151,6 +151,69 @@ describe('score-rule', () => {
     })
   })
 
+  describe('proc_step_duration', () => {
+    it('200s avg (below 300s threshold) = 100', () => {
+      expect(calculateIndexScore('proc_step_duration', perfectData)).toBe(100)
+    })
+
+    it('no passed steps = 0', () => {
+      const data = {
+        ...perfectData,
+        steps: perfectData.steps.map((s) => ({
+          ...s,
+          status: 'failed' as const,
+        })),
+      }
+      expect(calculateIndexScore('proc_step_duration', data)).toBe(0)
+    })
+
+    it('1950s avg (midpoint) = 50', () => {
+      const data = {
+        ...perfectData,
+        steps: perfectData.steps.map((s) => ({
+          ...s,
+          status: 'passed' as const,
+          durationSeconds: 1950,
+        })),
+      }
+      expect(calculateIndexScore('proc_step_duration', data)).toBeCloseTo(50, 0)
+    })
+
+    it('3600s+ avg = 0', () => {
+      const data = {
+        ...perfectData,
+        steps: perfectData.steps.map((s) => ({
+          ...s,
+          status: 'passed' as const,
+          durationSeconds: 4000,
+        })),
+      }
+      expect(calculateIndexScore('proc_step_duration', data)).toBe(0)
+    })
+  })
+
+  describe('proc_rule_fail', () => {
+    it('0 failures = 100', () => {
+      expect(calculateIndexScore('proc_rule_fail', perfectData)).toBe(100)
+    })
+
+    it('5 failures = 50', () => {
+      const data = {
+        ...perfectData,
+        operationLogs: { ...perfectData.operationLogs, ruleFailCount: 5 },
+      }
+      expect(calculateIndexScore('proc_rule_fail', data)).toBeCloseTo(50, 0)
+    })
+
+    it('10+ failures = 0', () => {
+      const data = {
+        ...perfectData,
+        operationLogs: { ...perfectData.operationLogs, ruleFailCount: 15 },
+      }
+      expect(calculateIndexScore('proc_rule_fail', data)).toBe(0)
+    })
+  })
+
   describe('proc_error_total', () => {
     it('0 errors = 100', () => {
       expect(calculateIndexScore('proc_error_total', perfectData)).toBe(100)
@@ -277,15 +340,26 @@ describe('score-rule', () => {
   })
 
   describe('learn_total_time', () => {
-    it('short time = high score', () => {
+    it('1200s (below 1800s threshold) = 100', () => {
       const score = calculateIndexScore('learn_total_time', perfectData)
-      expect(score).toBeGreaterThan(80)
+      expect(score).toBe(100)
     })
 
-    it('very long time = low score', () => {
+    it('4500s (midpoint) = 50', () => {
+      const data = { ...perfectData, totalDurationSeconds: 4500 }
+      const score = calculateIndexScore('learn_total_time', data)
+      expect(score).toBeCloseTo(50, 0)
+    })
+
+    it('7000s (near max) = low score', () => {
       const data = { ...perfectData, totalDurationSeconds: 7000 }
       const score = calculateIndexScore('learn_total_time', data)
       expect(score).toBeLessThan(10)
+    })
+
+    it('7200s+ = 0', () => {
+      const data = { ...perfectData, totalDurationSeconds: 8000 }
+      expect(calculateIndexScore('learn_total_time', data)).toBe(0)
     })
   })
 
