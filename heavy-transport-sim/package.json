@@ -13,6 +13,7 @@
     "test": "vitest",
     "test:run": "vitest run",
     "test:e2e": "playwright test",
+    "test:e2e:main-flow": "playwright test tests/e2e/main-flow-success.spec.ts tests/e2e/main-flow-failure.spec.ts tests/e2e/main-flow-backtrack.spec.ts tests/e2e/main-flow-refresh-recovery.spec.ts tests/e2e/submitted-attempt-readonly.spec.ts",
     "verify:supabase-env": "node scripts/verify-supabase-env.mjs",
     "verify:db-migrations": "node scripts/verify-db-migrations.mjs",
     "verify:rls-policies": "node scripts/verify-rls-policies.mjs",

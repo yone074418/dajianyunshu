@@ -39,6 +39,9 @@ import TransportAnimationPage from '../pages/transport-animation/TransportAnimat
 import TransportResultPage from '../pages/transport-result/TransportResultPage'
 import WrongRouteFailureAnimationPage from '../pages/transport-failure-animation/WrongRouteFailureAnimationPage'
 import TransportFailureResultPage from '../pages/transport-failure-result/TransportFailureResultPage'
+import ExperimentCompletionPage from '../pages/experiment-completion/ExperimentCompletionPage'
+import ExperimentReplayPage from '../pages/experiment-replay/ExperimentReplayPage'
+import NewAttemptPage from '../pages/new-attempt/NewAttemptPage'
 import AuthGuard from './AuthGuard'
 import RoleGuard from './RoleGuard'
 
@@ -339,6 +342,36 @@ export const router = createBrowserRouter([
           <AuthGuard>
             <RoleGuard>
               <ExperimentPage />
+            </RoleGuard>
+          </AuthGuard>
+        ),
+      },
+      {
+        path: 'student/experiments/:attemptId/completed',
+        element: (
+          <AuthGuard>
+            <RoleGuard>
+              <ExperimentCompletionPage />
+            </RoleGuard>
+          </AuthGuard>
+        ),
+      },
+      {
+        path: 'student/experiments/:attemptId/replay',
+        element: (
+          <AuthGuard>
+            <RoleGuard>
+              <ExperimentReplayPage />
+            </RoleGuard>
+          </AuthGuard>
+        ),
+      },
+      {
+        path: 'student/experiments/:parentAttemptId/new-attempt',
+        element: (
+          <AuthGuard>
+            <RoleGuard>
+              <NewAttemptPage />
             </RoleGuard>
           </AuthGuard>
         ),

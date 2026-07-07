@@ -48,6 +48,30 @@ export function getRoleHomePath(role: UserRole): string {
 }
 
 export async function getCurrentProfile(): Promise<AuthProfile | null> {
+  if (typeof sessionStorage !== 'undefined') {
+    const savedUser = sessionStorage.getItem('auth_user')
+    if (savedUser) {
+      try {
+        const user = JSON.parse(savedUser) as {
+          id: string
+          email: string
+          role: string
+          name?: string
+        }
+
+        if (user.id && isUserRole(user.role)) {
+          return {
+            id: user.id,
+            displayName: user.name || user.email,
+            role: user.role,
+          }
+        }
+      } catch {
+        sessionStorage.removeItem('auth_user')
+      }
+    }
+  }
+
   const sessionResult = await supabase.auth.getSession()
 
   if (sessionResult.error || !sessionResult.data.session?.user.id) {

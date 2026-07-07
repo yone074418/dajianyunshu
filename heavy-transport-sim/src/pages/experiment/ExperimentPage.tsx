@@ -96,13 +96,31 @@ export default function ExperimentPage() {
         dataSnapshot: { stageId, completedAt: new Date().toISOString() },
       })
       setStatus(`${STAGE_NAMES[stageId]} 已保存完成`)
+      setResumeState(null)
 
       const updated = await getActiveAttemptForStudent(profile.id)
       if (updated) {
         setActiveAttempt(updated)
       } else {
-        setActiveAttempt(null)
-        setResumeState(null)
+        const completedAt = new Date().toISOString()
+        setActiveAttempt({
+          attempt: {
+            ...activeAttempt.attempt,
+            status: 'completed',
+            currentStageIndex: activeAttempt.steps.length,
+            updatedAt: completedAt,
+          },
+          steps: activeAttempt.steps.map((step) =>
+            step.id === stepId
+              ? {
+                  ...step,
+                  status: 'completed',
+                  dataSnapshot: { stageId, completedAt },
+                  savedAt: completedAt,
+                }
+              : step,
+          ),
+        })
         setStatus('所有阶段已完成！')
       }
     } catch (e) {

@@ -59,8 +59,8 @@ test.describe('Student Login and Access', () => {
       window.location.href = '/teacher'
     })
 
-    await page.waitForURL('/login', { timeout: 10000 })
-    await expect(page).toHaveURL('/login')
+    await page.waitForURL('/403', { timeout: 10000 })
+    await expect(page).toHaveURL('/403')
   })
 
   test('student can logout and is redirected to login', async ({ page }) => {
@@ -109,8 +109,8 @@ test.describe('Teacher Login and Access', () => {
       window.location.href = '/student'
     })
 
-    await page.waitForURL('/login', { timeout: 10000 })
-    await expect(page).toHaveURL('/login')
+    await page.waitForURL('/403', { timeout: 10000 })
+    await expect(page).toHaveURL('/403')
   })
 })
 

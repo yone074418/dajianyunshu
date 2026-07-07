@@ -22,9 +22,25 @@ const MOCK_USERS: Record<string, { password: string; user: User }> = {
   },
 }
 
+function getInitialUser(): User | null {
+  if (typeof sessionStorage === 'undefined') {
+    return null
+  }
+
+  try {
+    const savedUser = sessionStorage.getItem('auth_user')
+    return savedUser ? (JSON.parse(savedUser) as User) : null
+  } catch {
+    sessionStorage.removeItem('auth_user')
+    return null
+  }
+}
+
+const initialUser = getInitialUser()
+
 export const useAuthStore = create<AuthStore>((set) => ({
-  user: null,
-  isAuthenticated: false,
+  user: initialUser,
+  isAuthenticated: Boolean(initialUser),
   isLoading: false,
   error: null,
 
