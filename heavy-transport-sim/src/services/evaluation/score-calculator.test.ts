@@ -5,7 +5,10 @@ import {
   getScoreRuleVersion,
 } from './score-calculator'
 import type { ExperimentData, ScoreResult } from '../../types/scoring'
-import { registerWeightConfig } from '../../config/evaluation-weight'
+import {
+  registerWeightConfig,
+  getLatestWeightConfig,
+} from '../../config/evaluation-weight'
 import type { EvaluationWeightConfig } from '../../types/evaluation'
 
 // ─── 测试数据 ──────────────────────────────────────────────────────────────
@@ -315,11 +318,12 @@ describe('score-calculator', () => {
       })
 
       it('different weight versions produce different scores', () => {
-        // 注册一个权重更高的版本
+        // 注册一个权重更高的版本（复用默认指标）
+        const defaultConfig = getLatestWeightConfig()
         const altConfig: EvaluationWeightConfig = {
           version: 'v1.0-test-alt',
           createdAt: '2026-07-07',
-          description: '测试用权重配置',
+          description: '测试用权重配置 - 过程质量权重更高',
           categories: [
             { category: 'process_quality', weight: 0.5, name: '实验过程质量' },
             { category: 'scheme_design', weight: 0.2, name: '方案设计能力' },
@@ -330,85 +334,20 @@ describe('score-calculator', () => {
               name: '学习过程表现',
             },
           ],
-          subCategories: [
-            {
-              subCategory: 'operation_normativity',
-              category: 'process_quality',
-              weight: 0.4,
-            },
-            {
-              subCategory: 'error_count',
-              category: 'process_quality',
-              weight: 0.35,
-            },
-            {
-              subCategory: 'hint_usage',
-              category: 'process_quality',
-              weight: 0.25,
-            },
-            {
-              subCategory: 'vehicle_selection',
-              category: 'scheme_design',
-              weight: 0.25,
-            },
-            {
-              subCategory: 'route_selection',
-              category: 'scheme_design',
-              weight: 0.3,
-            },
-            {
-              subCategory: 'cargo_loading',
-              category: 'scheme_design',
-              weight: 0.25,
-            },
-            {
-              subCategory: 'lashing_quality',
-              category: 'scheme_design',
-              weight: 0.2,
-            },
-            {
-              subCategory: 'obstacle_handling',
-              category: 'transport_safety',
-              weight: 0.35,
-            },
-            {
-              subCategory: 'risk_management',
-              category: 'transport_safety',
-              weight: 0.3,
-            },
-            {
-              subCategory: 'transport_result',
-              category: 'transport_safety',
-              weight: 0.35,
-            },
-            {
-              subCategory: 'completion_time',
-              category: 'learning_performance',
-              weight: 0.4,
-            },
-            {
-              subCategory: 'retry_count',
-              category: 'learning_performance',
-              weight: 0.3,
-            },
-            {
-              subCategory: 'modification_count',
-              category: 'learning_performance',
-              weight: 0.3,
-            },
-          ],
-          indexes: [], // 复用默认指标
+          subCategories: defaultConfig.subCategories,
+          indexes: defaultConfig.indexes,
         }
         registerWeightConfig(altConfig)
 
-        const defaultResult = calculateStudentScore(perfectData) as ScoreResult
+        // 使用 averageData 而非 perfectData，因为 perfectData 全部100分，权重变化不影响总分
+        const defaultResult = calculateStudentScore(averageData) as ScoreResult
         const altResult = calculateStudentScore(
-          perfectData,
+          averageData,
           'v1.0-test-alt',
         ) as ScoreResult
 
-        // 权重不同，总分应该不同（因为一级权重变了）
-        // 但由于指标没有变化，可能需要检查 categoryScores
+        // 一级权重不同，总分应该不同
+        expect(defaultResult.totalScore).not.toBe(altResult.totalScore)
         expect(defaultResult.weightVersion).toBe('v1.0')
         expect(altResult.weightVersion).toBe('v1.0-test-alt')
       })
