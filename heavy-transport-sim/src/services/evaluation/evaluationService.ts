@@ -100,9 +100,7 @@ export function getConfigVersion(
 
 // ─── 数据来源映射 ──────────────────────────────────────────────────────────
 
-export function getDataSourceSummary(
-  version?: string,
-): {
+export function getDataSourceSummary(version?: string): {
   indexId: string
   indexName: string
   dataSource: string
