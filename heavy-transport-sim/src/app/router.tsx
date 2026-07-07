@@ -43,6 +43,7 @@ import ExperimentCompletionPage from '../pages/experiment-completion/ExperimentC
 import ExperimentReplayPage from '../pages/experiment-replay/ExperimentReplayPage'
 import NewAttemptPage from '../pages/new-attempt/NewAttemptPage'
 import StudentResultPage from '../pages/student-result/StudentResultPage'
+import TeacherAnalysisPage from '../pages/teacher-analysis/TeacherAnalysisPage'
 import AuthGuard from './AuthGuard'
 import RoleGuard from './RoleGuard'
 
@@ -453,6 +454,16 @@ export const router = createBrowserRouter([
           <AuthGuard>
             <RoleGuard>
               <ConfigurationTimelinePage />
+            </RoleGuard>
+          </AuthGuard>
+        ),
+      },
+      {
+        path: 'teacher/analysis',
+        element: (
+          <AuthGuard>
+            <RoleGuard>
+              <TeacherAnalysisPage />
             </RoleGuard>
           </AuthGuard>
         ),
