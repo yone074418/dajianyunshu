@@ -1,5 +1,11 @@
 import { create } from 'zustand'
 import type { AuthStore, User, UserRole } from '../../types/auth'
+import {
+  signInWithEmailPassword,
+  getCurrentProfile,
+  signOutSession,
+} from '../../features/auth/authSession'
+import { hasSupabaseEnv } from '../../services/supabase/client'
 
 const MOCK_USERS: Record<string, { password: string; user: User }> = {
   'student@test.com': {
@@ -47,8 +53,43 @@ export const useAuthStore = create<AuthStore>((set) => ({
   login: async (email: string, password: string) => {
     set({ isLoading: true, error: null })
 
-    await new Promise((resolve) => setTimeout(resolve, 500))
+    if (hasSupabaseEnv()) {
+      try {
+        const result = await signInWithEmailPassword(email, password)
 
+        if (result.error || !result.profile) {
+          set({
+            isLoading: false,
+            error: result.error ?? '登录失败',
+          })
+          return
+        }
+
+        const user: User = {
+          id: result.profile.id,
+          email,
+          role: result.profile.role,
+          name: result.profile.displayName,
+        }
+
+        set({
+          user,
+          isAuthenticated: true,
+          isLoading: false,
+          error: null,
+        })
+        return
+      } catch {
+        set({
+          isLoading: false,
+          error: '网络错误，请检查连接后重试',
+        })
+        return
+      }
+    }
+
+    // Mock fallback
+    await new Promise((resolve) => setTimeout(resolve, 500))
     const mockUser = MOCK_USERS[email]
 
     if (!mockUser || mockUser.password !== password) {
@@ -70,7 +111,15 @@ export const useAuthStore = create<AuthStore>((set) => ({
   logout: async () => {
     set({ isLoading: true })
 
-    await new Promise((resolve) => setTimeout(resolve, 300))
+    if (hasSupabaseEnv()) {
+      try {
+        await signOutSession()
+      } catch {
+        // ignore logout errors
+      }
+    } else {
+      await new Promise((resolve) => setTimeout(resolve, 300))
+    }
 
     set({
       user: null,
@@ -83,8 +132,39 @@ export const useAuthStore = create<AuthStore>((set) => ({
   checkSession: async () => {
     set({ isLoading: true })
 
-    await new Promise((resolve) => setTimeout(resolve, 200))
+    if (hasSupabaseEnv()) {
+      try {
+        const profile = await getCurrentProfile()
 
+        if (profile) {
+          const user: User = {
+            id: profile.id,
+            email: '',
+            role: profile.role,
+            name: profile.displayName,
+          }
+
+          set({
+            user,
+            isAuthenticated: true,
+            isLoading: false,
+          })
+          return
+        }
+      } catch {
+        // fall through to clear session
+      }
+
+      set({
+        user: null,
+        isAuthenticated: false,
+        isLoading: false,
+      })
+      return
+    }
+
+    // Mock fallback
+    await new Promise((resolve) => setTimeout(resolve, 200))
     const savedUser = sessionStorage.getItem('auth_user')
     if (savedUser) {
       try {
